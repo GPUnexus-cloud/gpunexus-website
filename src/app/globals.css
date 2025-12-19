@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0f14;
+  --bg-soft: #0f1720;
+  --panel: #111927;
+  --panel-strong: #152236;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent-strong: #fb7185;
+  --accent-cool: #22d3ee;
+}
+
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(34, 211, 238, 0.18), transparent 45%),
+    radial-gradient(circle at 90% 15%, rgba(245, 158, 11, 0.18), transparent 40%),
+    radial-gradient(circle at 20% 80%, rgba(251, 113, 133, 0.18), transparent 45%);
+  font-family: var(--font-sans), "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Fraunces", ui-serif, Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .fade-up {
+    animation: fade-up 0.7s ease-out both;
+  }
+
+  .fade-up-delayed {
+    animation: fade-up 0.9s ease-out 0.15s both;
+  }
+
+  .float-slow {
+    animation: float 6s ease-in-out infinite;
+  }
+}
